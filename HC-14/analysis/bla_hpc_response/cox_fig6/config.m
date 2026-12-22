@@ -1,0 +1,49 @@
+function cfg = config()
+% Resolve the HC-14 inputs, output and fixed Cox Fig. 6 analysis settings.
+cfg.here = fileparts(mfilename('fullpath'));
+cfg.root = fileparts(fileparts(fileparts(cfg.here)));
+cfg.data = getenv('HC14_DATA_ROOT');
+cfg.events = fullfile(cfg.root,'result','ripple_detection','nrem_selection_detection_nine_20261203_01');
+cfg.manifest = fullfile(cfg.root,'analysis','ripple_detection','session_manifest.csv');
+cfg.output = getenv('HC14_COX_OUTPUT');
+if isempty(cfg.output)
+    cfg.output = fullfile(cfg.root,'result','bla_hpc_response','cox_fig6_nine_20261211_01');
+end
+cfg.manifests = [string(cfg.manifest);fullfile(cfg.root,'analysis','ripple_detection','session_manifest_20261211.csv')];
+cfg.detections = [string(cfg.events);fullfile(cfg.root,'result','ripple_detection','buz_nrem_extension_20261211_02')];
+cfg.reference = fullfile(cfg.root,'result','bla_hpc_response','cox_fig6_nine_20261211_01');
+cfg.shift_checkpoints = fullfile(cfg.root,'result','bla_hpc_response','cox_fig6_circular_shift_nine_20261211_01');
+cfg.manifests(end+1,1) = fullfile(cfg.root,'analysis','ripple_detection','session_manifest_20261218.csv');
+cfg.detections(end+1,1) = fullfile(cfg.root,'result','ripple_detection','buz_nrem_extension_20261218_02');
+cfg.sleep_status = fullfile(cfg.root,'result','sleep_states','combined_20261218_01','session_status.csv');
+cfg.expected_sessions = 29;
+cfg.batch_reference = fullfile(cfg.root,'result','bla_hpc_response','cox_fig6_all_20261212_01');
+cfg.sessions = strip(split(string(getenv('HC14_SESSIONS')),','));
+cfg.regions = ["BLA","HPC"];
+cfg.methods = ["01_erp","02_erp_spectrum","03_wavelet_power","04_itpc","05_dpac"];
+cfg.analysis_fs = 1000;
+cfg.tf_fs = 250;
+cfg.half_s = .75;
+cfg.highpass_hz = .3;
+cfg.pad_s = 5;
+cfg.freq = logspace(log10(.5),log10(200),50);
+cfg.fwhm = logspace(log10(3),log10(.025),50);
+cfg.n_event_surrogates = 1000;
+cfg.circular_draws = 10000;
+cfg.shift_source = fullfile(cfg.root,'result','bla_hpc_response','cox_fig6_all_20261219_02');
+cfg.erp_ci = [2.5 97.5];
+cfg.spec_window_s = 1.25;
+cfg.spec_overlap = .95;
+cfg.spec_nfft = 2048;
+cfg.tf_z = 3:25;
+cfg.tf_reference_z = 5;
+cfg.tf_cluster_extent = [2 10];
+cfg.pac_block_s = 60;
+cfg.pac_shift_s = [1 59];
+cfg.n_pac_surrogates = 100;
+cfg.n_pac_permutations = 1000;
+cfg.pac_cluster_alpha = .10;
+cfg.pac_alpha = .05;
+cfg.pac_cluster_extent = [2 2];
+cfg.seed = 20261211;
+end

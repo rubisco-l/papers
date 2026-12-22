@@ -1,0 +1,4 @@
+function analysis_provenance(out,cfg,inputs,codeFiles,notes,prefix)
+% Save streaming SHA-256 for inputs and scripts, git revision, and config.
+if nargin<6,prefix='provenance';end;hashFile=[prefix '_sha256.csv'];paths=unique([inputs(:);codeFiles(:)],'stable');rows=table('Size',[numel(paths) 2],'VariableTypes',{'string','string'},'VariableNames',{'path','sha256'});for i=1:numel(paths),assert(isfile(paths{i}),'Provenance input missing: %s',paths{i});rows.path(i)=string(paths{i});rows.sha256(i)=string(file_sha256(paths{i}));end;writetable(rows,fullfile(out,hashFile));[status,head]=system('git rev-parse HEAD');if status~=0,head='unavailable';end;q=struct('config',cfg,'git_head',strtrim(head),'timestamp',char(datetime('now','TimeZone','local','Format','yyyy-MM-dd HH:mm:ss Z')),'matlab_version',version,'input_hashes_csv',hashFile,'notes',notes);f=fopen(fullfile(out,[prefix '.json']),'w');assert(f>=0);fwrite(f,jsonencode(q,PrettyPrint=true));fclose(f);
+end

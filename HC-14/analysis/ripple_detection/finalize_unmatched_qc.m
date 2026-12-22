@@ -1,0 +1,5 @@
+function finalize_unmatched_qc(qcDir)
+% Repair earlier incomplete categorization when an eligible stratum had no
+% author events. Matched status and counts are unchanged. Idempotent.
+file=fullfile(qcDir,'event_classification.csv');E=readtable(file,'TextType','string');S=readtable(fullfile(qcDir,'match_summary.csv'));counts=zeros(height(S),1);for i=1:height(S),if S.author(i)==0,idx=E.epoch==S.epoch(i)&E.state==S.state(i)&E.match_status=="unmatched";assert(all(ismember(E.relationship(idx),["not_evaluated","no_author_in_stratum"])));counts(i)=sum(idx);E.relationship(idx)="no_author_in_stratum";end,end;S.unmatched_no_author=counts;assert(all(S.unmatched==S.unmatched_overlap+S.unmatched_near_peak+S.unmatched_no_near_or_overlap+S.unmatched_no_author));writetable(E,file);writetable(S,fullfile(qcDir,'match_summary.csv'));f=fopen(fullfile(qcDir,'classification_correction.json'),'w');fwrite(f,jsonencode(struct('reason','eligible author set empty: explicitly categorize unmatched as no_author_in_stratum','events_affected',sum(counts),'counts_and_matching_unchanged',true),PrettyPrint=true));fclose(f);fprintf('Recorded %d events in empty-author strata.\n',sum(counts));
+end

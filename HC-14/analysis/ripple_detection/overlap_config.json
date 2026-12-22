@@ -1,0 +1,8 @@
+{
+  "input_run": "result/unified_ripples_20261119_01",
+  "states_dir": "result/fig2c_resumed_20261118_101058/sessions",
+  "sessions": ["Rat08-20130708", "Rat08-20130709", "Rat08-20130710", "Rat10-20140619", "Rat10-20140620", "Rat10-20140622"],
+  "baselines": ["epoch", "sleep"],
+  "overlap_ms": [15, 25, 35],
+  "peak_windows_ms": [50, 100, 150]
+}

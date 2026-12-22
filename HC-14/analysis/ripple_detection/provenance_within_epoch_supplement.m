@@ -1,0 +1,4 @@
+function provenance_within_epoch_supplement(run)
+% Track visualization and independent audit sources for this completed run.
+cfg=matlab_analysis_config();here=fileparts(mfilename('fullpath'));code={fullfile(here,'plot_within_epoch_baselines.m');fullfile(here,'verify_within_epoch_baselines.py');fullfile(here,'provenance_within_epoch_supplement.m')};stem=fullfile(cfg.data_root,cfg.qc_session(1:5),cfg.qc_session,cfg.qc_session);inputs={fullfile(run,'candidate_baselines.csv');fullfile(run,'selected_baselines.csv');fullfile(run,'comparison.csv');[stem '.rip.evt'];[stem '.xml']};analysis_provenance(run,cfg,inputs,code,'Visualization uses window-local padded filter; main detection uses full-epoch Buzcode filter. Original provenance records LFP path, byte size and mtime; LFP not hashed.','supplement_provenance');
+end

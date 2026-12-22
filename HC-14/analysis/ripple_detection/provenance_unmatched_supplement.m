@@ -1,0 +1,4 @@
+function provenance_unmatched_supplement(qcDir)
+% Track supplemental descriptive summaries, plots, verification and correction.
+cfg=matlab_analysis_config();here=fileparts(mfilename('fullpath'));names={'summarize_unmatched_qc.m','plot_unmatched_timebins.m','verify_unmatched_qc.m','finalize_unmatched_qc.m','provenance_unmatched_supplement.m'};code=cellfun(@(x)fullfile(here,x),names,'UniformOutput',false);inputs=cellfun(@(x)fullfile(qcDir,x),{'inspect_unmatched_sleep.executed.m','event_classification.csv','sample_metrics.csv','sampled_events.csv','channel_qc_windows.csv','time_bins.csv','match_summary.csv','classification_correction.json'},'UniformOutput',false);analysis_provenance(qcDir,cfg,inputs,code,'Supplementary summary/correction; LFP path, size and mtime recorded in original provenance; LFP not hashed.','supplement_provenance');
+end
